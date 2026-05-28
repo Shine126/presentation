@@ -1,0 +1,54 @@
+name: Customer Performance Dashboard
+
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+    inputs:
+      hours:
+        description: 'Time window in hours'
+        required: false
+        default: '24'
+
+jobs:
+  deploy-dashboard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: benchmark
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - run: pip install requests
+
+      - name: Fetch data from Grafana
+        env:
+          GRAFANA_USERNAME: ${{ secrets.GRAFANA_USERNAME }}
+          GRAFANA_PASSWORD: ${{ secrets.GRAFANA_PASSWORD }}
+          GRAFANA_CUSTOMER_ID: ${{ secrets.GRAFANA_CUSTOMER_ID }}
+        run: |
+          cd sekai
+          python3 fetch_grafana_data.py \
+            --hours ${{ github.event.inputs.hours || '24' }} \
+            --customer $GRAFANA_CUSTOMER_ID
+
+      - name: Deploy to gh-pages
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git fetch origin gh-pages
+          git checkout gh-pages
+          mkdir -p sekai/data
+          cp -f sekai/data/*.json sekai/data/
+          git checkout benchmark -- sekai/dashboard.html
+          if git diff --quiet; then
+            echo "No changes to deploy"
+          else
+            git add sekai/data/*.json sekai/dashboard.html
+            git commit -m "auto: update customer dashboard $(date -u '+%Y-%m-%d %H:%M UTC')"
+            git push origin gh-pages
+            echo "Deployed!"
+          fi
