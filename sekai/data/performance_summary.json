@@ -1,0 +1,119 @@
+[
+  {
+    "total": 0,
+    "success_rate": 99.9,
+    "ttft_avg_s": 1.81,
+    "ttft_p99_s": 4.56,
+    "avg_decode_speed": 40,
+    "avg_latency_s": 9,
+    "model_name": "glm-5.1-bd"
+  },
+  {
+    "total": 2143,
+    "success_rate": 91.8,
+    "ttft_avg_s": 13.6,
+    "ttft_p99_s": 184.81,
+    "avg_decode_speed": 31,
+    "avg_latency_s": 19,
+    "model_name": "glm-4.7-ali"
+  },
+  {
+    "total": 1018,
+    "success_rate": 99.5,
+    "ttft_avg_s": 6.1,
+    "ttft_p99_s": 42.71,
+    "avg_decode_speed": 107,
+    "avg_latency_s": 8,
+    "model_name": "glm-4.6v"
+  },
+  {
+    "total": 521,
+    "success_rate": 99.8,
+    "ttft_avg_s": 7.34,
+    "ttft_p99_s": 20.99,
+    "avg_decode_speed": 413,
+    "avg_latency_s": 16,
+    "model_name": "glm-5.1"
+  },
+  {
+    "total": 99,
+    "success_rate": 65.7,
+    "ttft_avg_s": 2.25,
+    "ttft_p99_s": 8.6,
+    "avg_decode_speed": 83,
+    "avg_latency_s": 6,
+    "model_name": "glm-5"
+  },
+  {
+    "total": 78,
+    "success_rate": 100,
+    "ttft_avg_s": 0,
+    "ttft_p99_s": 0,
+    "avg_decode_speed": 0,
+    "avg_latency_s": 1,
+    "model_name": "search-pro"
+  },
+  {
+    "total": 44,
+    "success_rate": 100,
+    "ttft_avg_s": 2.37,
+    "ttft_p99_s": 6.33,
+    "avg_decode_speed": 1173,
+    "avg_latency_s": 3,
+    "model_name": "glm-5-turbo"
+  },
+  {
+    "total": 27,
+    "success_rate": 100,
+    "ttft_avg_s": 0,
+    "ttft_p99_s": 0,
+    "avg_decode_speed": 0,
+    "avg_latency_s": 1,
+    "model_name": "search-pro-quark"
+  },
+  {
+    "total": 4,
+    "success_rate": 100,
+    "ttft_avg_s": 0,
+    "ttft_p99_s": 0,
+    "avg_decode_speed": 0,
+    "avg_latency_s": 1,
+    "model_name": "search-pro-sogou"
+  },
+  {
+    "total": 1,
+    "success_rate": 0,
+    "ttft_avg_s": 0,
+    "ttft_p99_s": 0,
+    "avg_decode_speed": 0,
+    "avg_latency_s": 0,
+    "model_name": "小红书"
+  },
+  {
+    "total": 1,
+    "success_rate": 100,
+    "ttft_avg_s": 0,
+    "ttft_p99_s": 0,
+    "avg_decode_speed": 0,
+    "avg_latency_s": 1,
+    "model_name": "search-std"
+  },
+  {
+    "total": 1,
+    "success_rate": 100,
+    "ttft_avg_s": 0.19,
+    "ttft_p99_s": 0.19,
+    "avg_decode_speed": 49,
+    "avg_latency_s": 1,
+    "model_name": "glm-4.5-air"
+  },
+  {
+    "total": 1,
+    "success_rate": 0,
+    "ttft_avg_s": 0,
+    "ttft_p99_s": 0,
+    "avg_decode_speed": 0,
+    "avg_latency_s": 0,
+    "model_name": "ai"
+  }
+]
